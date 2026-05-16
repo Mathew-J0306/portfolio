@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathew Berckmans | AIML Scholar & Web Architect</title>
+
+    <!-- FRAMEWORKS & LIBRARIES -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- TAILWIND CONFIG -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand': '#ff004f',
+                        'tech-blue': '#00d2ff',
+                        'dark-bg': '#050507',
+                        'dark-card': '#0f1014',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { --accent: #ff004f; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            background: rgba(15, 16, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Background Pattern */
+        .grid-pattern {
+            background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent), #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Typewriter Cursor */
+        #typewriter::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* Fix: mobile menu hidden by default but flex when shown */
+        #mobile-menu.open {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-slate-100 antialiased font-sans">
+
+    <!-- Navigation Header -->
+    <header class="fixed w-full top-0 z-50 px-4 py-4">
+        <nav class="max-w-6xl mx-auto glass rounded-3xl px-6 py-4 flex justify-between items-center shadow-xl" id="navbar">
+            <a href="#home" class="text-2xl font-display font-bold tracking-tighter">
+                <span class="text-brand">M.</span>Berckmans
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <ul class="flex space-x-8 font-medium text-xs uppercase tracking-[0.2em]">
+                    <li><a href="#home" class="hover:text-brand transition-colors">Home</a></li>
+                    <li><a href="#academic" class="hover:text-brand transition-colors">Academic</a></li>
+                    <li><a href="#services" class="hover:text-brand transition-colors">Services</a></li>
+                    <li><a href="#music" class="hover:text-brand transition-colors">Music</a></li>
+                    <li><a href="#contact" class="hover:text-brand transition-colors">Connect</a></li>
+                </ul>
+
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 hover:scale-110 transition-transform cursor-pointer">
+                    <i data-lucide="moon" id="moon-icon" class="w-5 h-5"></i>
+                    <i data-lucide="sun" id="sun-icon" class="hidden w-5 h-5"></i>
+                </button>
+            </div>
+
+            <button class="md:hidden p-2" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <!-- FIX: Replaced conflicting "hidden flex" with a single class toggle approach -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white dark:bg-dark-bg hidden flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <button class="absolute top-8 right-8 p-2" id="close-menu">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#home" class="mobile-link hover:text-brand transition-colors">Home</a>
+        <a href="#academic" class="mobile-link hover:text-brand transition-colors">Academic</a>
+        <a href="#services" class="mobile-link hover:text-brand transition-colors">Services</a>
+        <a href="#music" class="mobile-link hover:text-brand transition-colors">Music</a>
+        <a href="#contact" class="mobile-link hover:text-brand transition-colors">Connect</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <div class="absolute inset-0 grid-pattern opacity-[0.03] dark:opacity-[0.05] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand/10 text-brand font-bold text-xs tracking-widest uppercase">
+                        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+                        Professional Web Designer &amp; AIML Scholar
+                    </div>
+
+                    <h1 class="text-6xl md:text-8xl font-display font-extrabold leading-tight tracking-tighter">
+                        I Design the <span class="text-gradient">Next Web</span>.
+                    </h1>
+
+                    <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-xl font-light">
+                        Hi! I am Mathew Berckmans. A professional <span id="typewriter" class="text-brand font-bold"></span>
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#services" class="px-8 py-4 bg-brand text-white font-bold rounded-2xl hover:scale-105 transition-all shadow-xl shadow-brand/20">View My Work</a>
+                        <a href="#contact" class="px-8 py-4 glass font-bold rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Get in Touch</a>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex justify-center relative">
+                    <div class="relative w-80 h-80 lg:w-96 lg:h-96">
+                        <div class="absolute inset-0 border-2 border-brand/20 rounded-full animate-pulse"></div>
+                        <!-- PHOTO: Make sure your image is named logo.jpg in the same folder -->
+                        <img src="logo.jpg" alt="Mathew Profile"
+                             class="absolute inset-8 w-[calc(100%-64px)] h-[calc(100%-64px)] object-cover rounded-full shadow-2xl transition-all duration-700 hover:scale-105 grayscale hover:grayscale-0">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Section -->
+    <section id="academic" class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center reveal">
+                <div class="space-y-6">
+                    <h2 class="text-4xl font-display font-bold uppercase tracking-tight">Academic <span class="text-brand">Status</span></h2>
+                    <div class="inline-block px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 rounded-lg font-bold">
+                        2nd Year B.Tech | AIML
+                    </div>
+                    <!-- FIX: Removed raw markdown (**) — now uses proper <strong> tag -->
+                    <p class="text-lg opacity-70 leading-relaxed">
+                        Currently pursuing my degree in <strong>Artificial Intelligence and Machine Learning</strong>. I apply technical logic and engineering principles to every web project I design.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="p-6 rounded-3xl bg-slate-100 dark:bg-dark-card border border-slate-200 dark:border-white/5 flex items-center gap-4">
+                            <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-full">
+                                <i data-lucide="book-open"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Engineering Foundation</h4>
+                                <p class="text-xs opacity-60">Solving complex digital problems with modern code.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <!-- PHOTO: logo.jpg -->
+                    <img src="logo.jpg" alt="Mathew Studying" class="rounded-[40px] shadow-2xl group-hover:rotate-1 transition-transform aspect-[4/3] object-cover w-full">
+                    <div class="absolute -bottom-6 -right-6 glass p-6 rounded-2xl shadow-xl">
+                        <p class="text-brand font-bold text-2xl tracking-tighter">B.Tech Student</p>
+                        <p class="text-xs uppercase opacity-50 font-bold">AIML Department</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-100 dark:bg-[#08080a]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold">What I <span class="text-brand">Do</span></h2>
+                <p class="opacity-60 mt-4 max-w-2xl mx-auto text-lg italic">Professional design and development solutions for all kinds of digital works.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Web Designing -->
+                <div class="reveal group p-10 rounded-[40px] glass hover:bg-white dark:hover:bg-dark-card transition-all">
+                    <div class="w-14 h-14 bg-brand/10 text-brand rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand group-hover:text-white transition-all">
+                        <i data-lucide="layout"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Web Designing</h3>
+                    <p class="opacity-60 mb-6">Expert design for every business: Portfolios, E-commerce platforms, corporate blogs, and interactive landing pages.</p>
+                </div>
+
+                <!-- App Creation -->
+                <div class="reveal group p-10 rounded-[40px] glass hover:bg-white dark:hover:bg-dark-card transition-all" style="transition-delay: 0.1s">
+                    <div class="w-14 h-14 bg-blue-500/10 text-blue-500 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                        <i data-lucide="smartphone"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">App Creation</h3>
+                    <p class="opacity-60 mb-6">Developing sleek, cross-platform mobile applications focusing on performance and user-first interfaces.</p>
+                </div>
+
+                <!-- Tech Facilities -->
+                <div class="reveal group p-10 rounded-[40px] glass hover:bg-white dark:hover:bg-dark-card transition-all" style="transition-delay: 0.2s">
+                    <div class="w-14 h-14 bg-purple-500/10 text-purple-500 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tech Facilities</h3>
+                    <p class="opacity-60 mb-6">Full tech support: SEO optimization, performance auditing, and AI-driven automation for your digital presence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music" class="py-24 relative bg-dark-bg text-white">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="glass dark:bg-white/5 border-white/10 p-12 rounded-[50px] flex flex-col md:flex-row items-center gap-12 reveal">
+                <div class="w-full md:w-1/2">
+                    <div class="flex items-center gap-3 text-brand mb-4">
+                        <i data-lucide="music-2"></i>
+                        <span class="font-bold uppercase tracking-widest text-xs">Passion Project</span>
+                    </div>
+                    <h2 class="text-4xl font-display font-bold mb-6 italic">Sonic Artistry</h2>
+                    <p class="opacity-60 text-lg leading-relaxed">
+                        When I'm not coding, I'm at the piano. As a musician, I compose soundscapes that blend jazz improvisation with classical structure.
+                    </p>
+                </div>
+                <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="p-6 rounded-3xl bg-white/5 border border-white/10 text-center">
+                        <p class="text-brand font-bold text-2xl">2+</p>
+                        <p class="text-[10px] uppercase opacity-40">Years Playing</p>
+                    </div>
+                    <div class="p-6 rounded-3xl bg-white/5 border border-white/10 text-center">
+                        <p class="text-brand font-bold text-2xl">10+</p>
+                        <p class="text-[10px] uppercase opacity-40">Projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="text-5xl font-display font-bold mb-8">Let's <span class="text-brand">Collaborate</span></h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <a href="mailto:mathewberckmans0306@gmail.com" class="p-10 rounded-[40px] glass hover:bg-brand hover:text-white transition-all group">
+                        <i data-lucide="mail" class="w-10 h-10 mx-auto mb-4 text-brand group-hover:text-white"></i>
+                        <p class="text-sm uppercase font-bold opacity-40 mb-1">Email Me</p>
+                        <p class="font-bold break-all">mathewberckmans0306@gmail.com</p>
+                    </a>
+                    <a href="tel:+916380467912" class="p-10 rounded-[40px] glass hover:bg-slate-900 hover:text-white transition-all group">
+                        <i data-lucide="phone" class="w-10 h-10 mx-auto mb-4 text-brand group-hover:text-white"></i>
+                        <p class="text-sm uppercase font-bold opacity-40 mb-1">Call Me</p>
+                        <p class="text-2xl font-bold">+91 6380467912</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- FIX: Updated copyright year to 2025 -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-900">
+        <div class="container mx-auto px-6 text-center">
+            <p class="opacity-40 text-sm">&copy; 2025 Mathew Berckmans. AIML Scholar &amp; Web Architect.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize on load
+        window.onload = () => {
+            lucide.createIcons();
+            type();
+            checkReveal();
+        };
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const moon = document.getElementById('moon-icon');
+        const sun = document.getElementById('sun-icon');
+
+        themeBtn.onclick = () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            moon.classList.toggle('hidden', isDark);
+            sun.classList.toggle('hidden', !isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        };
+
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+            moon.classList.add('hidden');
+            sun.classList.remove('hidden');
+        }
+
+        // Typewriter
+        const words = ["Web Designer", "App Creator", "AIML Student", "Musician"];
+        let wordIdx = 0, charIdx = 0, isDeleting = false;
+        const typewriter = document.getElementById('typewriter');
+
+        function type() {
+            const currentWord = words[wordIdx];
+            typewriter.textContent = isDeleting
+                ? currentWord.substring(0, charIdx - 1)
+                : currentWord.substring(0, charIdx + 1);
+
+            isDeleting ? charIdx-- : charIdx++;
+
+            let speed = isDeleting ? 50 : 150;
+            if (!isDeleting && charIdx === currentWord.length) {
+                speed = 2000; isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                speed = 500;
+            }
+            setTimeout(type, speed);
+        }
+
+        // Mobile Menu — FIX: use flex class toggle instead of conflicting hidden+flex
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const menu = document.getElementById('mobile-menu');
+
+        menuBtn.onclick = () => {
+            menu.classList.remove('hidden');
+            menu.classList.add('flex');
+        };
+        const closeMenu = () => {
+            menu.classList.add('hidden');
+            menu.classList.remove('flex');
+        };
+        closeBtn.onclick = closeMenu;
+        document.querySelectorAll('.mobile-link').forEach(l => l.onclick = closeMenu);
+
+        // Scroll Reveal
+        function checkReveal() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.9)
+                    el.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', checkReveal);
+
+        // Navbar scroll effect — FIX: use single event listener instead of duplicate
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('py-2', 'shadow-2xl');
+            else nav.classList.remove('py-2', 'shadow-2xl');
+        });
+    </script>
+</body>
+</html>
